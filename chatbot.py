@@ -180,7 +180,7 @@ def main():
     except (RuntimeError, OSError) as error:
         print(f"Setup error: {error}")
         return
-    print(f"Mini Chatbot ({bot.model})")
+    print(f"Basic Chatbot ({bot.model})")
     bot.model = choose_model(bot.model)
     print(f"Selected: {bot.model}")
     print("Messages go to OpenRouter and its model provider. Memory lasts for this session.")

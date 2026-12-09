@@ -5,7 +5,7 @@ import streamlit as st
 from chatbot import ChatBot, ChatError, MAX_MESSAGE_CHARS, MODELS, load_api_key
 
 
-st.set_page_config(page_title="Mini Chatbot", page_icon="💬", layout="centered")
+st.set_page_config(page_title="Basic Chatbot", page_icon="💬", layout="centered")
 
 if "bot" not in st.session_state:
     try:
@@ -19,7 +19,7 @@ if "bot" not in st.session_state:
 bot = st.session_state.bot
 
 with st.sidebar:
-    st.title("Mini Chatbot")
+    st.title("Basic Chatbot")
     st.caption("Your workshop AI assistant")
     choice = st.selectbox(
         "Choose a model",

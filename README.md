@@ -1,4 +1,4 @@
-# Mini Chatbot
+# Basic Chatbot
 
 A conversational AI app with a Streamlit interface, three selectable models, short summaries, and per-request token, cost, and response-time details.
 
@@ -12,7 +12,7 @@ A conversational AI app with a Streamlit interface, three selectable models, sho
 
 ## Overview
 
-Mini Chatbot explores how to build a conversational app around an LLM API. It sends messages to OpenRouter, keeps conversation context in memory, and offers both a browser interface and a terminal interface. The project grew from a simple rules-based bot into an API-connected chatbot.
+Basic Chatbot explores how to build a conversational app around an LLM API. It sends messages to OpenRouter, keeps conversation context in memory, and offers both a browser interface and a terminal interface. The project grew from a simple rules-based bot into an API-connected chatbot.
 
 ## Features
 
