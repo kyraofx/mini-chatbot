@@ -64,7 +64,7 @@ Estimated cost = `(input tokens × input rate + output tokens × output rate) / 
 Install dependencies from the project folder:
 
 ```bash
-cd /Users/kyraofx/Desktop/workshop/mini-chatbot
+cd mini-chatbot
 python3 -m pip install -r requirements.txt
 ```
 
