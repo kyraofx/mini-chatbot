@@ -57,6 +57,7 @@ Estimated cost = `(input tokens × input rate + output tokens × output rate) / 
 - `requirements.txt` — Python dependencies.
 - `test_chatbot.py` — Backend tests using mocked API responses.
 - `test_app.py` — Automated Streamlit interaction test.
+- `.env.example` — Environment configuration template.
 - `.gitignore` — Excludes local keys and Python caches.
 
 ## How to Run
@@ -68,7 +69,17 @@ cd mini-chatbot
 python3 -m pip install -r requirements.txt
 ```
 
-The app reads `OPENROUTER_API_KEY` from the parent `workshop/.env` file. An environment variable with the same name takes priority. The existing workshop key works from this location; no copying is needed. Keep keys out of source control.
+Copy `.env.example` to `.env` and add your OpenRouter API key:
+
+```bash
+cp .env.example .env
+```
+
+```env
+OPENROUTER_API_KEY=your_api_key
+```
+
+The app reads `.env` in this folder first, then a shared `.env` one folder up (`workshop/.env`). An environment variable with the same name takes priority. Never commit `.env`; `.gitignore` keeps it out of Git.
 
 Start the browser interface:
 

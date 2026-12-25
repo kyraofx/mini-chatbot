@@ -15,7 +15,8 @@ import certifi
 
 MODEL = "meta-llama/llama-3.1-8b-instruct"
 ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
-ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
+HERE = Path(__file__).resolve().parent
+ENV_FILES = (HERE / ".env", HERE.parent / ".env")  # this project first, then workshop/.env
 SYSTEM_PROMPT = "You are a helpful conversational assistant. Be clear and concise. Admit uncertainty."
 MAX_TURNS = 8
 MAX_MESSAGE_CHARS = 3000
@@ -40,16 +41,18 @@ def choose_model(current):
 
 
 def load_api_key() -> str:
-    """Prefer the environment, otherwise read only the key from workshop/.env."""
+    """Prefer the environment, otherwise read only the key from .env (this project, then workshop/)."""
     key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not key and ENV_FILE.is_file():
-        for line in ENV_FILE.read_text().splitlines():
+    for env_file in ENV_FILES:
+        if key or not env_file.is_file():
+            continue
+        for line in env_file.read_text().splitlines():
             name, separator, value = line.strip().removeprefix("export ").partition("=")
             if separator and name.strip() == "OPENROUTER_API_KEY":
                 key = value.strip().strip("\"'")
                 break
     if not key:
-        raise RuntimeError("Set OPENROUTER_API_KEY or add it to workshop/.env.")
+        raise RuntimeError("Set OPENROUTER_API_KEY or add it to .env (this folder or workshop/.env).")
     return key
 
 
